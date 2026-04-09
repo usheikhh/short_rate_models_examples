@@ -22,13 +22,13 @@ This project demonstrates understanding of:
 All scripts are self-contained and run end-to-end (bootstrap → calibrate → simulate → plot):
 
 ```bash
-python3 hw.py          # HW1: yield curve bootstrap from FRED (requires live internet)
-python3 vasicek.py     # HW3 Vasicek: calibrate, simulate STRIP paths, Monte Carlo option pricing
-python3 CIR.py         # HW3 CIR: same workflow with CIR model
-python3 Hull-White.py  # HW3 Hull-White: same workflow with Hull-White (arbitrage-free)
+python3 src/hw.py          # HW1: yield curve bootstrap from FRED (requires live internet)
+python3 src/vasicek.py     # HW3 Vasicek: calibrate, simulate STRIP paths, Monte Carlo option pricing
+python3 src/CIR.py         # HW3 CIR: same workflow with CIR model
+python3 src/Hull-White.py  # HW3 Hull-White: same workflow with Hull-White (arbitrage-free)
 ```
 
-All scripts generate PNG visualizations saved to the working directory.
+All scripts generate PNG visualizations saved to the `outputs/` directory.
 
 ## Project Structure
 
@@ -40,7 +40,7 @@ Downloads live US Treasury par yields from FRED via `pandas_datareader`, bootstr
 - Short end (T ≤ 6M): direct log conversion `z(T) = ln(1 + c*T) / T`
 - Long end (T > 6M): sequential solution from par bond equation using cubic spline interpolation of known zeros
 
-**Output:** `yield_curves.png` — par curve, zero curve, and instantaneous forward curve
+**Output:** `outputs/yield_curves.png` — par curve, zero curve, and instantaneous forward curve
 
 ### HW3: Interest Rate Model Pricing
 
@@ -59,21 +59,21 @@ Three models implemented with identical workflow: bootstrap → calibrate → si
 **Vasicek** (`vasicek.py`)
 - Mean-reverting Ornstein-Uhlenbeck process: `dr = a(b - r)dt + σ dW`
 - Calibrate `(a, b, σ, r0)` via SSE minimization
-- Outputs: `hw3_vasicek_strip_paths.png`, `hw3_vasicek_expiry_mc_table.png`, `hw3_vasicek.png`
+- Outputs: `outputs/hw3_vasicek_strip_paths.png`, `outputs/hw3_vasicek_expiry_mc_table.png`, `outputs/hw3_vasicek.png`
 
 **CIR** (`CIR.py`)
 - Cox-Ingersoll-Ross process: `dr = a(b - r)dt + σ√r dW`
 - Enforces non-negativity via `max(r, 0)` floor in discretization
 - Validates Feller condition `2ab/σ² ≥ 1` for guarantee of strictly positive rates
 - Calibrate `(a, b, σ, r0)` via SSE minimization
-- Outputs: `hw3_cir_strip_paths.png`, `hw3_cir_expiry_mc_table.png`, `hw3_cir.png`
+- Outputs: `outputs/hw3_cir_strip_paths.png`, `outputs/hw3_cir_expiry_mc_table.png`, `outputs/hw3_cir.png`
 
 **Hull-White** (`Hull-White.py`)
 - Arbitrage-free model: `dr = (β(t) - αr)dt + σ dW`
 - Time-dependent drift `β(t)` derived from market forward curve (eq 4.64), guarantees exact fit
 - No calibration needed — fits market curve by construction
 - Uses market curve spline for bond pricing
-- Outputs: `hw3_hw_strip_paths.png`, `hw3_hw_expiry_mc_table.png`, `hw3_hw.png`
+- Outputs: `outputs/hw3_hw_strip_paths.png`, `outputs/hw3_hw_expiry_mc_table.png`, `outputs/hw3_hw.png`
 
 **Option Pricing Parameters:**
 - Two strike cases: K = $100 (par) and K = current STRIP price (ATM)
