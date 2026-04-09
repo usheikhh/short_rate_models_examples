@@ -4,7 +4,8 @@ Implementation of yield curve modeling and interest rate derivative pricing usin
 
 ## Homework Tasks
 
-*[Please add the homework task descriptions from homework task.pdf here]*
+1. Download the Treasury par curve in Python. Calculate the zero curve and the forward curve from the par curve
+2. Treasury STRIPS are bonds that are sold at a discount to their face value. The investor does not receive interest payments but is repaid the full face value when the bonds mature. That is, they mature at par. Simulate the price path of the following Treasury STRIP using at least 3 models: ![Strip](image.png) Price a call option on the STRIP (K=100 (par), maturity date=1/1/2027)
 
 ## Overview
 
